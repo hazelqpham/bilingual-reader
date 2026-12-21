@@ -1,0 +1,149 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-400.ttf");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-600.ttf");
+  font-weight: 600;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  background: #0b0a0b;
+}
+
+.entrance {
+  height: 250vh;
+  height: 250svh;
+}
+
+.scene {
+  /* At 1520 × 800 one unit equals a Figma pixel. */
+  --u: min(0.06578947vw, 0.125svh);
+  --center: calc(50% - 47 * var(--u));
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b0a0b;
+}
+
+.atmosphere, .opening, h1 {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.atmosphere img, .portal, .child, .fresco {
+  position: absolute;
+  left: 50%;
+  top: var(--center);
+  transform: translate(-50%, -50%);
+}
+
+.amber {
+  width: calc(980 * var(--u));
+  margin-top: calc(44.5 * var(--u));
+}
+.floor {
+  width: calc(824 * var(--u));
+  margin: calc(355 * var(--u)) 0 0 calc(-3 * var(--u));
+}
+.halo {
+  width: calc(710 * var(--u));
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo { animation: breathe 7s ease-in-out infinite; }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0; }
+  50%, 50.035% { opacity: 1; }
+}
+
+.opening {
+  clip-path: circle(calc(241 * var(--u)) at 50% var(--center));
+}
+.fresco {
+  height: calc(482 * var(--u));
+  width: auto;
+}
+
+.portal { width: calc(610 * var(--u)); }
+.ring { display: block; width: 100%; }
+
+.child {
+  width: calc(208 * var(--u));
+  height: calc(278 * var(--u));
+  object-fit: cover;
+  margin: calc(263 * var(--u)) 0 0 calc(-3 * var(--u));
+}
+
+h1 {
+  color: #c4a66e;
+  font: italic 400 var(--u)/1.21 "Cormorant Garamond", serif;
+  white-space: nowrap;
+}
+
+/* Center the 1520 × 800 composition, keeping each word independently editable. */
+h1 span {
+  position: absolute;
+  left: calc(50% + (var(--x) - 760) * var(--u));
+  top: calc(50% + (var(--y) - 400) * var(--u));
+  font-size: calc(var(--size) * var(--u));
+}
+.the    { --x: 51;   --y: 112; --size: 64; }
+.truth  { --x: 55;   --y: 177; --size: 180; }
+.phrase { --x: 1098; --y: 348; --size: 55; }
+.free   { --x: 1181; --y: 388; --size: 201; }
+.citation {
+  --x: 1347;
+  --y: 594;
+  --size: 20;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: .18em;
+}
+.truth::after {
+  content: "";
+  position: absolute;
+  left: .285em;
+  top: 1.045em;
+  width: 1.488em;
+  height: .104em;
+  background: url("images/swash.svg") center / contain no-repeat;
+}
+
+/* Use the vertical space above and below the artwork on narrow screens. */
+@media (max-aspect-ratio: 7/5) {
+  .scene {
+    --u: min(.13vw, .077svh);
+    --center: 43%;
+  }
+  .the    { left: 9%; top: 1%; }
+  .truth  { left: 9%; top: 5%; }
+  .phrase { left: auto; right: 23%; top: 73%; }
+  .free   { left: auto; right: 9%; top: 76%; }
+  .citation {
+    left: auto;
+    right: 9%;
+    top: 95%;
+    font-size: max(13px, calc(20 * var(--u)));
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

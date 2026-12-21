@@ -1,0 +1,11 @@
+# Archived design experiments
+/archive/
+
+# Local VS Code configuration
+/.vscode/
+
+# Windows download metadata
+*:Zone.Identifier
+
+# Keep the original restricted photograph local.
+/images/The Triumph of St. Ignatius.jpg
