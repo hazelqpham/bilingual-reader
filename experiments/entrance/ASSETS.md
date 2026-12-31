@@ -86,7 +86,7 @@ GitHub Pages serves main from /bilingual-reader/. The image paths below are rela
 
 ### JPG source review
 
-The owner traced all five JPGs to Pinterest. Keep them local until the original sources and redistribution terms are verified. These descriptions identify the local artwork visually. The Collection captions and Figma names do not establish attribution. None of the files below contains an explicit publication license.
+The owner traced all five JPGs to Pinterest. The project owner requested publication of these five files. Original sources and redistribution rights remain unverified. These descriptions identify the local artwork visually. The Collection captions and Figma names do not establish attribution. None of the files below contains an explicit publication license.
 
 | File | Evidence and missing documentation |
 | --- | --- |
