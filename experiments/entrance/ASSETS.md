@@ -79,14 +79,14 @@ GitHub Pages serves main from /bilingual-reader/. The image paths below are rela
 
 ### Provenance checks
 
-- The project owner identifies the seven Collection and Reading Room PNGs as outputs from their ChatGPT design sessions. All seven files match the Figma fill hash prefixes above. The embedded C2PA manifests report OpenAI Media Service, ChatGPT, trained algorithmic media and zero declared ingredient records. The local verifier returned Valid with a signingCredential.untrusted warning. The metadata alone cannot establish which reference materials were supplied or what licenses apply to them. See [OpenAI terms on content](https://openai.com/policies/terms-of-use/).
+- The project owner identifies the seven Collection and Reading Room PNGs as outputs from their ChatGPT design sessions. The owner confirmed text-only prompts or owned, public-domain or licensed inputs and authorized publication of all seven PNGs. All seven files match the Figma fill hash prefixes above. The embedded C2PA manifests report OpenAI Media Service, ChatGPT, trained algorithmic media and zero declared ingredient records. The local verifier returned Valid with a signingCredential.untrusted warning. The metadata alone cannot establish which reference materials were supplied or what licenses apply to them. See [OpenAI terms on content](https://openai.com/policies/terms-of-use/).
 - The ten Reading Room SVGs are original controls and decorations from the owner's Figma workflow. They contain only local vector graphics. The artwork files are unchanged.
-- The Collection exports are simple, self-contained Figma geometry. Nodes 104:16, 104:28 and 104:31 are a circle with handle, an open book outline and a chevron. The mask is a rectangle with an opacity gradient. The files contain no embedded third-party images, external resources, or icon library references. See [US Copyright Office Circular 33 on familiar symbols](https://www.copyright.gov/circs/circ33.pdf).
+- The owner confirmed the four Collection SVGs are original Figma work. The Collection exports are simple, self-contained Figma geometry. Nodes 104:16, 104:28 and 104:31 are a circle with handle, an open book outline and a chevron. The mask is a rectangle with an opacity gradient. The files contain no embedded third-party images, external resources, or icon library references. See [US Copyright Office Circular 33 on familiar symbols](https://www.copyright.gov/circs/circ33.pdf).
 - The older child and gilded ring also carry ChatGPT generation metadata. The active fresco photograph has a CC0 dedication. Keep the restricted alternative separate.
 
 ### JPG source review
 
-These descriptions identify the local artwork visually. The Collection captions and Figma names do not establish attribution. None of the files below contains an explicit publication license.
+The owner traced all five JPGs to Pinterest. Keep them local until the original sources and redistribution terms are verified. These descriptions identify the local artwork visually. The Collection captions and Figma names do not establish attribution. None of the files below contains an explicit publication license.
 
 | File | Evidence and missing documentation |
 | --- | --- |
