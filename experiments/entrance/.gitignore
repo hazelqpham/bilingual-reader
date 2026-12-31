@@ -10,8 +10,24 @@
 # Keep the original restricted photograph local.
 /images/The Triumph of St. Ignatius.jpg
 
-# Local Figma artwork pending redistribution clearance.
+# Deny new artwork by default. Only publish individually reviewed files.
 /images/collection-*
-
-# Celestial Reading Room Figma fills and vectors, clearance pending
 /images/room-*
+
+# Collection geometry and controls
+!/images/collection-arrow.svg
+!/images/collection-book.svg
+!/images/collection-magnifier.svg
+!/images/collection-mask.svg
+
+# Original Reading Room controls and ornaments
+!/images/room-active.svg
+!/images/room-arc.svg
+!/images/room-back.svg
+!/images/room-both.svg
+!/images/room-edit.svg
+!/images/room-expand.svg
+!/images/room-halo.svg
+!/images/room-practice.svg
+!/images/room-print.svg
+!/images/room-star.svg

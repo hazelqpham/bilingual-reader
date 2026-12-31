@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="574" height="307" viewBox="0 0 574 307" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_0_19" fill="white">
+<path d="M574 153.5C574 238.276 445.506 307 287 307C128.494 307 0 238.276 0 153.5C0 68.7243 128.494 0 287 0C445.506 0 574 68.7243 574 153.5Z"/>
+</mask>
+<ellipse id="Celestial arc" cx="287" cy="153.5" rx="287" ry="153.5" stroke-width="2.8" stroke="#E7D2A8" mask="url(#stroke0_0_19)"/>
+</svg>

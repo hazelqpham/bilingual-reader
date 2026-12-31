@@ -27,7 +27,7 @@ The previous local Git reference can be inspected with `git ls-tree -r refs/entr
 
 Source: [11 — Collection / Renaissance editorial, frame 104:2](https://www.figma.com/design/M8jfN7FOo8i009orA8CURp/Heavenly-Jerusalem?node-id=104-2), 1648 × 992.
 
-The following files in `images/` are local Figma exports. Their redistribution rights are **unconfirmed**. The `/images/collection-*` rule in this directory's .gitignore excludes them from normal staging. Do not force-add or publish them without clearance. A fresh checkout will need these files locally to display the Collection. Retrieve the original fills through Figma MCP download_assets for 104:2 and match the image hash prefixes below. Use the SVG assets for the four controls and mask. No screenshots are used as artwork.
+The table lists independent Figma fills and controls. See the publication register below for which assets are included. Original files can be matched by the Figma image hash prefixes. No screenshots are used as artwork.
 
 | File | Layer or node | Original size | Figma hash prefix |
 | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ The page reuses Cormorant Garamond Italic 400. Google Fonts supplied [Cormorant 
 
 ## Celestial Reading Room
 
-The [Immaculate Heart frame](https://www.figma.com/design/M8jfN7FOo8i009orA8CURp/Heavenly-Jerusalem?node-id=131-2) is 1648 × 928. The reader loads these independent Figma assets from this directory's images folder. Their redistribution rights remain unresolved. The local .gitignore excludes images/room-*. Keep them out of public commits and deployment packages. A fresh checkout needs the cleared artwork supplied separately.
+The [Immaculate Heart frame](https://www.figma.com/design/M8jfN7FOo8i009orA8CURp/Heavenly-Jerusalem?node-id=131-2) is 1648 × 928. The reader loads these independent Figma assets from this directory's images folder. See the publication register below for redistribution status.
 
 | Local file | Figma node | Original fill hash prefix |
 | --- | --- | --- |
@@ -72,3 +72,26 @@ These local Google Fonts distributions include their SIL Open Font License files
 - [Inter](https://github.com/google/fonts/tree/main/ofl/inter) — inter.ttf, [license](fonts/inter-OFL.txt)
 
 Castoro Titling and DM Sans lack some precomposed Vietnamese letters. The title falls back to the existing Cormorant Garamond Medium font and the body uses Inter for missing characters. Both fallback files cover the checked Vietnamese alphabet and tone-marked vowels.
+
+## Publication register
+
+GitHub Pages serves main from /bilingual-reader/. The image paths below are relative to experiments/entrance/images/. Keep the two wildcard exclusions and allow only individual reviewed files. The Shutterstock photograph remains excluded. Never stage the whole images directory with --force.
+
+### Provenance checks
+
+- The project owner identifies the seven Collection and Reading Room PNGs as outputs from their ChatGPT design sessions. All seven files match the Figma fill hash prefixes above. The embedded C2PA manifests report OpenAI Media Service, ChatGPT, trained algorithmic media and zero declared ingredient records. The local verifier returned Valid with a signingCredential.untrusted warning. The metadata alone cannot establish which reference materials were supplied or what licenses apply to them. See [OpenAI terms on content](https://openai.com/policies/terms-of-use/).
+- The ten Reading Room SVGs are original controls and decorations from the owner's Figma workflow. They contain only local vector graphics. The artwork files are unchanged.
+- The Collection exports are simple, self-contained Figma geometry. Nodes 104:16, 104:28 and 104:31 are a circle with handle, an open book outline and a chevron. The mask is a rectangle with an opacity gradient. The files contain no embedded third-party images, external resources, or icon library references. See [US Copyright Office Circular 33 on familiar symbols](https://www.copyright.gov/circs/circ33.pdf).
+- The older child and gilded ring also carry ChatGPT generation metadata. The active fresco photograph has a CC0 dedication. Keep the restricted alternative separate.
+
+### JPG source review
+
+These descriptions identify the local artwork visually. The Collection captions and Figma names do not establish attribution. None of the files below contains an explicit publication license.
+
+| File | Evidence and missing documentation |
+| --- | --- |
+| collection-first-message.jpg | Nun beneath a rose wreath held by angels. No creator or rights metadata. Obtain the original file record or generation history. |
+| collection-eternal-life.jpg | Winged figure with children on clouds. EXIF and XMP give dimensions and resolution. Need a matching artist or museum record and reproduction terms. |
+| collection-prayer.jpg | Shepherds under a star. Photoshop and image processing markers supply no creator or license. Obtain the original illustration source and permission. |
+| collection-divine-mercy.jpg | Marian apparition in a grotto. Technical EXIF fields only. Need the exact illustration source and rights holder. |
+| room-arch.jpg | Blurred blue and gray background. A Google Inc. 2016 metadata tag gives no reuse permission. Obtain the original texture license or creation record. |
