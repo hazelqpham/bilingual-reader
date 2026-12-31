@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collection — Bilingual Reader</title>
+  <link rel="stylesheet" href="collection.css">
+  <link rel="preload" href="images/collection-lake.png" as="image">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="../../library.js"></script>
+  <script defer blocking="render" src="collection.js"></script>
+</head>
+<body>
+  <main class="collection">
+    <header class="hero">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="angels" aria-hidden="true"></div>
+      <div class="foliage" aria-hidden="true"></div>
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 40 42">
+          <path id="lily" d="M20 1C10 13 15 15 19 28H16C14 10 -4 16 2 26Q4 30 9 27C3 26 9 18 14 28H11V31H16Q16 37 11 33Q11 40 18 35L20 41L22 35Q29 40 29 33Q24 37 24 31H29V28H26C31 18 37 26 31 27Q36 30 38 26C44 16 26 10 24 28H21C25 15 30 13 20 1Z"/>
+        </svg>
+      </div>
+      <h1>Collection</h1>
+      <div class="ornament small" aria-hidden="true">
+        <svg viewBox="0 0 40 42"><use href="#lily"/></svg>
+      </div>
+      <div class="search" role="search">
+        <img src="images/collection-magnifier.svg" alt="">
+        <input type="search" id="search" aria-label="Search readings" aria-controls="readings"
+               placeholder="Search readings…" autocomplete="off">
+        <a href="../../index.html?new=1" aria-label="Add reading">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2.6"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="column" aria-hidden="true"></div>
+    <div class="gallery">
+      <p id="migration-notice" role="status" hidden></p>
+      <section id="history-panel" hidden>
+        <h2>Continue reading</h2>
+        <a class="continue">
+          <img src="images/collection-book.svg" alt="">
+          <span></span>
+          <img src="images/collection-arrow.svg" alt="">
+        </a>
+        <section id="recent-panel" hidden>
+          <h2 id="recent-heading">Recently opened</h2>
+          <ul id="recent" class="reading-grid" aria-labelledby="recent-heading"></ul>
+        </section>
+      </section>
+      <h2 id="all">All readings</h2>
+      <p id="results" role="status" aria-atomic="true"></p>
+      <ul id="readings" class="reading-grid" aria-labelledby="all"></ul>
+      <details class="backup">
+        <summary>Library backup</summary>
+        <p>Save all readings, cover references and reading progress in a plain-text JSON file. Keep it somewhere private.</p>
+        <button id="download-library" type="button">Download backup</button>
+        <p>Restore adds missing readings. Existing IDs are skipped, even if the text differs.</p>
+        <button id="choose-backup" type="button">Choose backup…</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        <p id="backup-status" role="status"></p>
+        <div id="restore-actions" hidden>
+          <button id="restore-library" type="button">Restore readings</button>
+          <button id="cancel-restore" type="button">Cancel</button>
+        </div>
+      </details>
+    </div>
+    <div class="madonna"><img src="images/collection-madonna.png" alt="Mary reading a book"></div>
+  </main>
+</body>
+</html>
