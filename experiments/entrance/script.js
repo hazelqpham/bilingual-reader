@@ -8,6 +8,7 @@ const opening = scene.querySelector(".opening");
 const fresco = opening.querySelector(".fresco");
 const frescoAspect = fresco.getAttribute("width") / fresco.getAttribute("height");
 const foreground = scene.querySelectorAll("h1, .child, .atmosphere");
+const invitation = scene.querySelector(".invitation");
 const media = gsap.matchMedia();
 
 media.add({
@@ -66,7 +67,8 @@ media.add({
   // Both Figma transitions have equal duration, so Passage occurs at 50%.
   timeline.to(foreground, { opacity: 0 }, 0)
     .to(ring, { opacity: .5 }, 0)
-    .to(ring, { opacity: 0 }, 1.3);
+    .to(ring, { opacity: 0 }, 1.3)
+    .fromTo(invitation, { autoAlpha: 0 }, { autoAlpha: 1, duration: .26 }, 2.34);
 
   if (reduced) {
     // Dissolve between stationary crops instead of zooming.
@@ -88,5 +90,39 @@ media.add({
     opening.style.clipPath = "";
     fresco.style.height = "";
     fresco.style.top = "";
+  };
+});
+
+// Measure the stationary link so moving its face never shifts the hit area.
+media.add("(prefers-reduced-motion: no-preference)", () => {
+  function reset() {
+    invitation.style.removeProperty("--dx");
+    invitation.style.removeProperty("--dy");
+    invitation.style.removeProperty("--light");
+  }
+
+  function follow(event) {
+    if (event.pointerType === "touch" || getComputedStyle(invitation).visibility === "hidden") return;
+    const rect = invitation.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    const distance = Math.hypot(Math.max(0, Math.abs(x) - rect.width / 2),
+                                Math.max(0, Math.abs(y) - rect.height / 2));
+    const strength = Math.max(0, 1 - distance / 110);
+    invitation.style.setProperty("--light", strength);
+    invitation.style.setProperty("--dx", 5 * strength * gsap.utils.clamp(-1, 1, x / 126) + "px");
+    invitation.style.setProperty("--dy", 3 * strength * gsap.utils.clamp(-1, 1, y / 31) + "px");
+  }
+
+  document.addEventListener("pointermove", follow);
+  document.addEventListener("pointerleave", reset);
+  window.addEventListener("blur", reset);
+  window.addEventListener("scroll", reset);
+  return () => {
+    document.removeEventListener("pointermove", follow);
+    document.removeEventListener("pointerleave", reset);
+    window.removeEventListener("blur", reset);
+    window.removeEventListener("scroll", reset);
+    reset();
   };
 });

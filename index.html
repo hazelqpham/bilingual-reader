@@ -261,13 +261,26 @@
       alt="The Virgin Mary">
   </nav>
   <main class="content">
-    <header><h1>Bilingual Phrase Reader</h1></header>
+    <header><h1>Bilingual Phrase Reader</h1>
+      <p id="library-bar" hidden><a href="experiments/entrance/collection.html">← Collection</a>
+        <span id="library-message" role="status"></span>
+      </p>
+    </header>
     <section class="reader" id="reader" aria-labelledby="lesson-title">
       <h2 id="lesson-title">First Message from the Virgin Mary</h2>
       <p class="reader-hint" id="practice-hint" hidden>Select a phrase to reveal its English translation.</p>
       <div id="passages"></div>
     </section>
-<section class="panel editor" id="editor" hidden><h2>Edit lesson</h2><p class="hint">Paste one aligned Vietnamese–English pair per line. Separate the two with a <b>TAB</b> (or <b> | </b>). Leave a blank line to start a new paragraph. You can ask ChatGPT to generate this exact format.</p><label for="title-input"><b>Title</b></label><input type="text" id="title-input" value="First Message from the Virgin Mary"/><div class="editor-grid"><div><label class="field-label" for="pairs-input">Phrase pairs</label><textarea id="pairs-input" spellcheck="false"></textarea></div><div><p><b>How to paste</b></p><pre>(Loan báo | (Announcing
+<section class="panel editor" id="editor" hidden><h2>Edit lesson</h2><p class="hint">Paste one aligned Vietnamese–English pair per line. Separate the two with a <b>TAB</b> (or <b> | </b>). Leave a blank line to start a new paragraph. You can ask ChatGPT to generate this exact format.</p><label for="title-input"><b>Title</b></label><input type="text" id="title-input" value="First Message from the Virgin Mary"/><p id="cover-field" hidden><label for="cover">Cover artwork</label>
+  <select id="cover">
+    <option value="">Landscape</option>
+    <option value="collection-first-message.jpg">First Message</option>
+    <option value="collection-eternal-life.jpg">Eternal Life</option>
+    <option value="collection-prayer.jpg">Prayer</option>
+    <option value="collection-divine-mercy.jpg">Divine Mercy</option>
+  </select>
+</p>
+<div class="editor-grid"><div><label class="field-label" for="pairs-input">Phrase pairs</label><textarea id="pairs-input" spellcheck="false"></textarea></div><div><p><b>How to paste</b></p><pre>(Loan báo | (Announcing
 những lời tiên tri trong tương lai | the future prophecies
 vẫn còn | still
 sẽ được tiếp nhận | to be received
@@ -310,7 +323,18 @@ bà ấy | she
 làm | to do
 vào thời điểm ấy.) | at this point.)`;
 const el=id=>document.getElementById(id);let mode='both';
-let state={title:'First Message from the Virgin Mary',pairs:SAMPLE};try{const saved=localStorage.getItem('bilingual-reader-v1');if(saved){const parsed=JSON.parse(saved);if(typeof parsed.title==='string'&&typeof parsed.pairs==='string')state=parsed;}}catch{}
+const params = new URLSearchParams(location.search);
+const libraryMode = params.has("id") || params.get("new") === "1";
+let state = { title: "", pairs: "" };
+if (!libraryMode) {
+  state = { title: "First Message from the Virgin Mary", pairs: SAMPLE };
+  try {
+    const saved = JSON.parse(localStorage.getItem("bilingual-reader-v1"));
+    if (typeof saved?.title === "string" && typeof saved.pairs === "string") state = saved;
+  } catch {
+    // Leave the original value untouched if the browser cannot read it.
+  }
+}
 function parse(s){return s.trim().split(/\n\s*\n/).map(block=>block.split('\n').map(line=>{let parts=line.split(/\s*\|\s*/);if(parts.length<2)parts=line.split('\t');if(parts.length<2)return null;return [parts.shift().trim(),parts.join(' | ').trim()]}).filter(Boolean)).filter(block=>block.length);}
 const studyModes = ['both', 'hide-en', 'hide-vi', 'practice'];
 const passages = el('passages');
@@ -423,8 +447,127 @@ el('print').onclick = () => {
   window.print();
 };
 
-function populate(){el('title-input').value=state.title;el('pairs-input').value=state.pairs;}populate();render();
-el('save').onclick=()=>{let pairs=el('pairs-input').value.trim();if(!pairs||!parse(pairs).length){el('status').textContent='Add at least one Vietnamese | English pair.';return;}state={title:el('title-input').value.trim()||'Bilingual lesson',pairs};localStorage.setItem('bilingual-reader-v1',JSON.stringify(state));render();el('status').textContent='Saved on this device. Preview above updated.';window.scrollTo({top:0,behavior:'smooth'});};
+function populate() {
+  el("title-input").value = state.title;
+  el("pairs-input").value = state.pairs;
+  el("cover").value = state.artwork || "";
+}
+
+function libraryError(error) {
+  console.error(error);
+  el("library-message").textContent = "Unable to open this reading. Return to the Collection and try again.";
+}
+
+let progressTimer;
+let progressEnabled = false;
+
+function savePosition() {
+  clearTimeout(progressTimer);
+  if (!progressEnabled || !state.id) return;
+  const paragraphs = Array.from(passages.children);
+  const position = paragraphs.findIndex(paragraph => {
+    const rect = paragraph.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < innerHeight;
+  });
+  if (position < 0 || position === state.readingPosition) return;
+  state.readingPosition = position;
+  updateReading(state.id, { readingPosition: position }).catch(error => {
+    console.error(error);
+    el("library-message").textContent = "Could not save your reading position.";
+  });
+}
+
+async function openLibraryReader() {
+  try {
+    await libraryReady;
+    if (params.has("id")) {
+      state = await updateReading(params.get("id"), { lastOpenedAt: Date.now() });
+      el("reader").hidden = false;
+      render();
+      await document.fonts.ready;
+      if (state.readingPosition > 0) {
+        passages.children[state.readingPosition]?.scrollIntoView({ behavior: "instant" });
+      }
+      progressEnabled = true;
+    } else {
+      el("editor").querySelector("h2").textContent = "Add reading";
+      el("editor").hidden = false;
+      el("edit-toggle").setAttribute("aria-expanded", "true");
+      el("title-input").focus();
+    }
+    populate();
+    el("edit-toggle").disabled = false;
+    el("save").disabled = false;
+  } catch (error) {
+    libraryError(error);
+  }
+}
+
+if (libraryMode) {
+  window.addEventListener("scroll", () => {
+    clearTimeout(progressTimer);
+    progressTimer = setTimeout(savePosition, 300);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) savePosition();
+  });
+  window.addEventListener("pagehide", savePosition);
+  el("library-bar").hidden = false;
+  el("cover-field").hidden = false;
+  el("reader").hidden = true;
+  el("edit-toggle").disabled = true;
+  el("save").disabled = true;
+  // Only library links need IndexedDB. Standalone lessons still work offline.
+  const script = document.createElement("script");
+  script.src = "library.js";
+  script.onload = openLibraryReader;
+  script.onerror = libraryError;
+  document.head.append(script);
+} else {
+  populate();
+  render();
+}
+
+el("save").onclick = async () => {
+  const pairs = el("pairs-input").value;
+  if (!parse(pairs).length) {
+    el("status").textContent = "Add at least one Vietnamese | English pair.";
+    return;
+  }
+  const title = el("title-input").value.trim() || "Bilingual lesson";
+  if (libraryMode && state.id && pairs !== state.pairs &&
+      !confirm("Replace the saved bilingual text and reset reading progress?")) return;
+  el("save").disabled = true;
+  try {
+    if (libraryMode) {
+      clearTimeout(progressTimer);
+      const changes = { title, pairs, artwork: el("cover").value || null };
+      if (state.id) {
+        state = await updateReading(state.id, changes);
+      } else {
+        state = await createReading(changes);
+        // A refresh now reopens the saved record instead of a blank editor.
+        history.replaceState(null, "", "?id=" + encodeURIComponent(state.id));
+        el("editor").querySelector("h2").textContent = "Edit lesson";
+      }
+      el("reader").hidden = false;
+      progressEnabled = true;
+      el("library-message").textContent = "Saved to your library.";
+    } else {
+      const lesson = { title, pairs: pairs.trim() };
+      localStorage.setItem("bilingual-reader-v1", JSON.stringify(lesson));
+      state = lesson;
+    }
+    render();
+    el("status").textContent = "Saved on this device. Preview above updated.";
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  } catch (error) {
+    console.error(error);
+    el("status").textContent = "Save failed. Download your lesson as a backup and try again.";
+  } finally {
+    el("save").disabled = false;
+  }
+};
 el('export').onclick=()=>{const content=`# ${el('title-input').value}\n\n${el('pairs-input').value}`;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download='bilingual-lesson.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 el('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;let txt=await file.text();if(txt.startsWith('# ')){const split=txt.indexOf('\n');el('title-input').value=txt.slice(2,split);txt=txt.slice(split+1).trim();}el('pairs-input').value=txt;el('status').textContent='Imported. Click Save lesson to update the reader.';e.target.value='';};
 el('restore').onclick=()=>{el('title-input').value='First Message from the Virgin Mary';el('pairs-input').value=SAMPLE;el('status').textContent='Example loaded in editor. Click Save lesson to apply.';};

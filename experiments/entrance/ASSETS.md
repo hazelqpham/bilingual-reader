@@ -22,3 +22,28 @@ The local `archive/` directory contains previous design experiments and unused a
 - `archive/images/halo-source.svg` preserves the original Figma export with the halo invisible at the first keyframe.
 
 The previous local Git reference can be inspected with `git ls-tree -r refs/entrance/pre-victorian -- .` from this directory.
+
+## Collection visual milestone
+
+Source: [11 — Collection / Renaissance editorial, frame 104:2](https://www.figma.com/design/M8jfN7FOo8i009orA8CURp/Heavenly-Jerusalem?node-id=104-2), 1648 × 992.
+
+The following files in `images/` are local Figma exports. Their redistribution rights are **unconfirmed**. The `/images/collection-*` rule in this directory's .gitignore excludes them from normal staging. Do not force-add or publish them without clearance. A fresh checkout will need these files locally to display the Collection. Retrieve the original fills through Figma MCP download_assets for 104:2 and match the image hash prefixes below. Use the SVG assets for the four controls and mask. No screenshots are used as artwork.
+
+| File | Layer or node | Original size | Figma hash prefix |
+| --- | --- | --- | --- |
+| collection-lake.png | 107:32, 107:31, 108:3, 108:5 | 2172 × 724 | 1569c5 |
+| collection-angels.png | 104:5 | 1774 × 887 | 8818e0 |
+| collection-lilies.png | 104:4, 104:54 | 1536 × 1024 | 85c90e |
+| collection-madonna.png | 104:53 | 1536 × 1024 | 517fb9 |
+| collection-first-message.jpg | 104:38 | 736 × 1104 | 642e71 |
+| collection-eternal-life.jpg | 104:42 | 800 × 958 | 9e21c2 |
+| collection-prayer.jpg | 104:46 | 736 × 981 | f78af9 |
+| collection-divine-mercy.jpg | 104:50 | 736 × 1104 | d5baec |
+| collection-magnifier.svg | Magnifier | 36.4 × 36.4 | vector |
+| collection-book.svg | Book | 44 × 36 | vector |
+| collection-arrow.svg | Open reading | 16 × 22 | vector |
+| collection-mask.svg | Alpha mask / blurred sides | 927 × 75 | vector |
+
+The header and search share the lake artwork. The reading capsule uses the same image with a soft-edge mask. The column and overhang use two views of the lilies artwork. The inline fleur-de-lis and CSS section stars approximate Figma's decorative glyphs.
+
+The page reuses Cormorant Garamond Italic 400. Google Fonts supplied [Cormorant Garamond Medium 500 upright](https://fonts.google.com/specimen/Cormorant+Garamond) under the existing [OFL](fonts/OFL.txt), and [Bodoni Moda Regular 400](https://fonts.google.com/specimen/Bodoni+Moda) under its [OFL](fonts/Bodoni-OFL.txt).
