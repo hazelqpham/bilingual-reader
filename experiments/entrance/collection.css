@@ -160,7 +160,7 @@ h1 {
   box-shadow: 0 4em 4em #0004;
   color: #75491d;
 }
-.search a span { font-size: 64em; line-height: 1; }
+.search a svg { width: 35%; display: block; }
 
 #migration-notice {
   font: 500 1.2rem/1.4 Cormorant, serif;
@@ -337,7 +337,6 @@ li:first-child .artwork { filter: drop-shadow(0 4em 2em #0004); }
   .search { min-height: 48px; top: auto; bottom: 18em; }
   .search img { min-width: 22px; }
   .search a { width: 40px; height: 40px; }
-  .search a span { font-size: 34px; }
   .continue { min-height: 45px; }
   .continue img:first-child { min-width: 26px; }
   .continue img:last-child { min-width: 10px; }

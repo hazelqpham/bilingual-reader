@@ -47,3 +47,28 @@ The following files in `images/` are local Figma exports. Their redistribution r
 The header and search share the lake artwork. The reading capsule uses the same image with a soft-edge mask. The column and overhang use two views of the lilies artwork. The inline fleur-de-lis and CSS section stars approximate Figma's decorative glyphs.
 
 The page reuses Cormorant Garamond Italic 400. Google Fonts supplied [Cormorant Garamond Medium 500 upright](https://fonts.google.com/specimen/Cormorant+Garamond) under the existing [OFL](fonts/OFL.txt), and [Bodoni Moda Regular 400](https://fonts.google.com/specimen/Bodoni+Moda) under its [OFL](fonts/Bodoni-OFL.txt).
+
+## Celestial Reading Room
+
+The [Immaculate Heart frame](https://www.figma.com/design/M8jfN7FOo8i009orA8CURp/Heavenly-Jerusalem?node-id=131-2) is 1648 × 928. The reader loads these independent Figma assets from this directory's images folder. Their redistribution rights remain unresolved. The local .gitignore excludes images/room-*. Keep them out of public commits and deployment packages. A fresh checkout needs the cleared artwork supplied separately.
+
+| Local file | Figma node | Original fill hash prefix |
+| --- | --- | --- |
+| room-city.png | 131:3 | 437577 |
+| room-arch.jpg | 131:4 | 9aed06 |
+| room-mary.png | 134:6 | 42f3fc |
+| room-lilies.png | 134:7 | 0961e2 |
+
+The four fills match the original binary hashes returned by Figma MCP. The other four raw references were lower resolution variants. The clouds belong to the city image. The ripple samples this layer alone.
+
+The exported SVGs use the same room- prefix. Halo and arc come from 131:5 and 131:7. Expand comes from 143:3. Back, active, both, practice, edit, print and star come from 133:2, 133:5, 133:6, 133:11, 133:14, 133:16 and 133:20 respectively. The surrounding small light stars use CSS. No screenshot is used as artwork.
+
+### Reader fonts
+
+These local Google Fonts distributions include their SIL Open Font License files.
+
+- [Castoro Titling](https://github.com/google/fonts/tree/main/ofl/castorotitling) — castorotitling.ttf, [license](fonts/castorotitling-OFL.txt)
+- [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) — dmsans.ttf, [license](fonts/dmsans-OFL.txt)
+- [Inter](https://github.com/google/fonts/tree/main/ofl/inter) — inter.ttf, [license](fonts/inter-OFL.txt)
+
+Castoro Titling and DM Sans lack some precomposed Vietnamese letters. The title falls back to the existing Cormorant Garamond Medium font and the body uses Inter for missing characters. Both fallback files cover the checked Vietnamese alphabet and tone-marked vowels.
