@@ -23,7 +23,7 @@ button, .sidebar a { cursor: pointer; border: 0; background: none; padding: 0; }
 }
 .landscape { opacity: .5; transform: translateZ(0); }
 #city { transform: translateZ(0); }
-#water { width: 320px; height: 320px; inset: 0 auto auto 0; }
+#water { width: auto; height: auto; inset: 0 auto auto 0; }
 .shell {
   /* One design pixel at the 1648 × 928 reference size. */
   --u: min(100vw / 1648, 100dvh / 928);
@@ -59,7 +59,59 @@ button, .sidebar a { cursor: pointer; border: 0; background: none; padding: 0; }
 .east { left: 473em; top: 240em; }
 .zenith { left: 1046em; top: calc(928em - 90.2dvh - 48em); }
 .mary { left: 39em; top: 114em; width: 541em; height: 812em; }
-.lilies { left: 374em; top: 668em; width: 311em; height: 304em; }
+/* Travel uses the same design units as Mary. Only the bouquet moves. */
+.lilies {
+  --travel: 374em;
+  left: var(--travel);
+  top: 668em;
+  width: 311em;
+  height: 304em;
+  transform: translateX(calc(var(--travel) * (var(--paper) - 1)));
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  z-index: 4;
+}
+.lilies img { object-fit: cover; pointer-events: none; }
+.lilies.dragging { cursor: grabbing; }
+.lilies:focus-visible { outline-offset: -3px; border-radius: 48%; }
+#reveal-tip {
+  position: absolute;
+  bottom: 96%;
+  left: 8px;
+  width: max-content;
+  padding: 5px 10px;
+  background: #fff8ecf2;
+  color: #493628;
+  font: 500 13px/1.4 DM, sans-serif;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .lilies:hover img { filter: brightness(1.055); }
+  .lilies:hover:not(.dragging) #reveal-tip { opacity: 1; }
+}
+.lilies:focus-visible:not(.dragging) #reveal-tip { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .lilies img { transition: filter 150ms; }
+  .lilies:hover:not(.dragging) #reveal-tip { transition: opacity 140ms 400ms; }
+}
+
+/* Keep the paper and ink separate. Fade the ink only near the artwork endpoint. */
+.shell {
+  --paper: var(--reading-opacity, 1);
+  --ink: min(1, calc(var(--paper) * 6));
+}
+.shell:has(.editor:not([hidden])), .focus-room .shell { --paper: 1; }
+@media screen {
+  .reader, .sidebar, .arc, .zenith { opacity: var(--ink); }
+  .reader { text-shadow: 0 0 4px rgb(255 248 235 / calc(1 - var(--paper))); }
+  .shell.artwork-only:not(:has(.editor:not([hidden]))) :is(.sidebar, .content) {
+    visibility: hidden;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .halo { animation: glow 7s ease-in-out infinite; }
   @keyframes glow { 50% { filter: drop-shadow(0 0 7px #ffd47c); } }
@@ -98,11 +150,20 @@ button, .sidebar a { cursor: pointer; border: 0; background: none; padding: 0; }
 .content {
   position: absolute;
   inset: 9.8% 2.37% 6.9% calc(518 * var(--u));
-  border: 1.6px solid #fffdf8f2;
+  padding: 0 2.9vw;
+  border: 1.6px solid transparent;
   border-radius: calc(54 * var(--u));
+}
+.content::before {
+  content: "";
+  position: absolute;
+  inset: -1.6px;
+  border: 1.6px solid #fffdf8f2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--paper);
   background: linear-gradient(123.37deg, #fcf7ef 4.55%, #f8efe4 54.55%, #ede0d3 95.45%);
   box-shadow: 0 5px 12px #38302614, 0 22px 40px #29384f3d;
-  padding: 0 2.9vw;
 }
 .reader {
   display: flex;
@@ -256,7 +317,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 @media (max-aspect-ratio: 7/5) {
   .content { top: 4%; bottom: 4%; }
-  .lilies { left: 344em; }
+  .lilies { --travel: 344em; }
   body:not(.focus-room) #passages { margin-bottom: calc(95 * var(--u)); }
   .arc, .zenith { display: none; }
 }
@@ -268,7 +329,26 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     padding: 0 3px; justify-content: space-around;
   }
   .sidebar :is(a,button) { width: 44px; height: 44px; }
-  .rule, .ornament, .foreground, .art { display: none; }
+  .rule, .ornament, .arc, .zenith { display: none; }
+  /* Place the portrait behind the compact panel and the control over its footer. */
+  .art, .foreground {
+    font-size: min(100vw / 680, 100dvh / 928);
+    width: 100%;
+  }
+  .art { z-index: -2; }
+  .mary { z-index: -1; }
+  .art, .mary { margin-left: calc(50vw - 320em); }
+  .lilies {
+    --travel: 58vw;
+    margin-left: 4vw;
+    top: auto;
+    bottom: -6px;
+    width: clamp(56px, 17vw, 76px);
+    height: auto;
+    aspect-ratio: 311 / 304;
+  }
+  #reveal-tip { left: -4px; font-size: 11px; padding: 4px; }
+  .shell:has(.editor:not([hidden])) :is(.foreground,.art) { display: none; }
   .content, .focus-room .content { inset: 66px 2% 1.6%; border-radius: 24px; padding: 0 4vw; }
   h1 { padding: .65em 0; font-size: clamp(22px,5vw,30px); }
   .divider { margin-bottom: 14px; }
@@ -283,6 +363,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .divider { margin-bottom: 4px; }
 }
 @media print {
+  .content::before { display: none; }
   body { background: white; }
   .landscape, .art, .foreground, nav.sidebar, footer, #practice-hint, .editor { display: none; }
   .shell, .content, .focus-room .content, .reader, #passages, h1 {

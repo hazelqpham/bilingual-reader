@@ -11,6 +11,7 @@ function readerLink(reading) {
 function createCard(reading) {
   const item = document.createElement("li");
   const link = document.createElement("a");
+  link.className = "reading-link";
   link.href = readerLink(reading);
   const cover = document.createElement("div");
   cover.className = "artwork";
@@ -23,10 +24,116 @@ function createCard(reading) {
     cover.append(image);
   }
   const title = document.createElement("span");
+  title.className = "reading-title";
   title.textContent = reading.title;
   link.append(cover, title);
-  item.append(link);
+  item.append(link, createReadingOptions(reading));
   return item;
+}
+
+function createReadingOptions(reading) {
+  const options = document.querySelector("#card-options").content.firstElementChild.cloneNode(true);
+  const toggle = options.querySelector("summary");
+  toggle.setAttribute("aria-label", "Reading options for " + reading.title);
+  options.ontoggle = () => {
+    if (options.open) positionMenu(options);
+  };
+  options.querySelector("a").href = readerLink(reading) + "&edit=1";
+  options.querySelector(".export-reading").onclick = async () => {
+    const notice = document.querySelector("#action-error");
+    notice.hidden = true;
+    options.open = false;
+    toggle.focus();
+    try {
+      const current = await getReading(reading.id);
+      if (!current) throw new Error("Reading not found.");
+      downloadReading(current);
+    } catch (error) {
+      console.error(error);
+      notice.textContent = "Unable to export this reading. Reload the library and try again.";
+      notice.hidden = false;
+      notice.scrollIntoView({ block: "nearest" });
+    }
+  };
+  options.querySelector(".delete-reading").onclick = () => {
+    options.open = false;
+    toggle.focus();
+    confirmRemoval(reading, toggle);
+  };
+  return options;
+}
+
+// The Collection clips its decorative scenery. Keep the menu within both
+// the viewport and the Collection without changing the gallery layout.
+function positionMenu(options) {
+  const menu = options.querySelector(".reading-menu");
+  const trigger = options.querySelector("summary").getBoundingClientRect();
+  const bounds = document.querySelector(".collection").getBoundingClientRect();
+  const width = document.documentElement.clientWidth;
+  const left = trigger.left + (trigger.width - menu.offsetWidth) / 2;
+  const clamped = Math.max(8, Math.min(left, width - menu.offsetWidth - 8));
+  menu.style.left = (clamped - trigger.left) + "px";
+  const below = Math.min(innerHeight, bounds.bottom) - trigger.bottom - 15;
+  const above = trigger.top - Math.max(0, bounds.top) - 15;
+  const flip = below < menu.scrollHeight + 2 && above > below;
+  menu.classList.toggle("above", flip);
+  menu.style.maxHeight = Math.max(44, flip ? above : below) + "px";
+}
+
+function repositionOpenMenu() {
+  const open = document.querySelector(".card-options[open]");
+  if (open) positionMenu(open);
+}
+window.addEventListener("resize", repositionOpenMenu);
+window.addEventListener("scroll", repositionOpenMenu, { passive: true });
+
+function closeOptions(event) {
+  const open = document.querySelector(".card-options[open]");
+  if (!open || open.contains(event.target)) return;
+  open.open = false;
+}
+
+document.addEventListener("click", closeOptions);
+document.addEventListener("focusin", closeOptions);
+document.addEventListener("keydown", event => {
+  const open = document.querySelector(".card-options[open]");
+  if (event.key === "Escape" && open) {
+    open.open = false;
+    open.querySelector("summary").focus();
+  }
+});
+
+const deleteDialog = document.querySelector("#delete-dialog");
+const confirmDelete = document.querySelector("#confirm-delete");
+deleteDialog.querySelector("button").onclick = () => deleteDialog.close();
+deleteDialog.oncancel = event => {
+  if (confirmDelete.disabled) event.preventDefault();
+};
+
+function confirmRemoval(reading, toggle) {
+  const list = toggle.closest("ul");
+  const index = Array.from(list.children).indexOf(toggle.closest("li"));
+  const errorMessage = deleteDialog.querySelector('[role="alert"]');
+  errorMessage.textContent = "";
+  deleteDialog.querySelector("strong").textContent = reading.title;
+  confirmDelete.onclick = async () => {
+    const buttons = deleteDialog.querySelectorAll("button");
+    buttons.forEach(button => button.disabled = true);
+    try {
+      await deleteReading(reading.id);
+      await loadCollection();
+      deleteDialog.close();
+      const cards = list.closest("[hidden]") ? [] : list.querySelectorAll("summary");
+      const next = cards[index] || cards[index - 1] || document.querySelector("#readings summary");
+      (next || search).focus();
+    } catch (error) {
+      console.error(error);
+      errorMessage.textContent = "Could not delete this reading. Please try again.";
+    } finally {
+      buttons.forEach(button => button.disabled = false);
+    }
+  };
+  deleteDialog.showModal();
 }
 
 function normalize(text) {
@@ -34,6 +141,8 @@ function normalize(text) {
 }
 
 function filterReadings() {
+  const open = document.querySelector(".card-options[open]");
+  if (open) open.open = false;
   const query = normalize(search.value);
   const matches = readings.filter(reading => normalize(reading.title).includes(query));
   historyPanel.hidden = Boolean(query) || recent.length === 0;

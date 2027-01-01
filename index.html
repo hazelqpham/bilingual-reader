@@ -11,7 +11,7 @@
   }
 </script>
 <title>Bilingual Phrase Reader</title>
-<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="reader.css?v=ripple-3">
 </head>
 <body>
 <div class="landscape" aria-hidden="true">
@@ -89,11 +89,17 @@ sẽ được tiếp nhận | to be received
 bởi | by
 người nhận thị kiến riêng tư, | private visionary,</pre><p class="notice">The vertical bar <b>|</b> separates the two languages. Avoid using it inside a phrase. Blank lines create new paragraphs.</p><p class="small">Everything runs in this browser. “Save lesson” stores your work on this device. “Download lesson” creates a backup text file.</p></div></div><div class="toolbar"><button class="primary" id="save">Save lesson</button><button id="export">Download lesson (.txt)</button><label class="file-label">Import lesson <input type="file" id="import" accept=".txt,text/plain"/></label><button id="restore">Restore example</button></div><div class="status" id="status" role="status"></div></section>
   </main>
-  <div class="foreground" aria-hidden="true">
+  <div class="foreground">
     <img class="mary" src="experiments/entrance/images/room-mary.png" alt="">
-    <img class="lilies" src="experiments/entrance/images/room-lilies.png" alt="">
+    <div class="lilies" id="reveal" role="slider" tabindex="0"
+         aria-label="Reading panel opacity" aria-valuemin="0" aria-valuemax="100"
+         aria-valuenow="100" aria-describedby="reveal-tip">
+      <img src="experiments/entrance/images/room-lilies.png" alt="" draggable="false" style="width:100%;height:100%">
+      <span id="reveal-tip" role="tooltip">Drag to reveal artwork.</span>
+    </div>
   </div>
 </div>
-<script src="reader.js"></script>
+<script src="download.js"></script>
+<script src="reader.js?v=ripple-3"></script>
 </body>
 </html>
