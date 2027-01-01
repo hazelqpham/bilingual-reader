@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="collection.css">
   <link rel="preload" href="images/collection-lake.png" as="image">
   <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="../../download.js"></script>
   <script defer src="../../library.js"></script>
   <script defer blocking="render" src="collection.js"></script>
 </head>
@@ -40,6 +41,7 @@
     <div class="column" aria-hidden="true"></div>
     <div class="gallery">
       <p id="migration-notice" role="status" hidden></p>
+      <p id="action-error" role="alert" hidden></p>
       <section id="history-panel" hidden>
         <h2>Continue reading</h2>
         <a class="continue">
@@ -71,5 +73,26 @@
     </div>
     <div class="madonna"><img src="images/collection-madonna.png" alt="Mary reading a book"></div>
   </main>
+  <template id="card-options">
+    <details class="card-options" name="card-options">
+      <summary>
+        <span class="bloom-star" aria-hidden="true">✦</span>
+        <span class="bloom-flower" aria-hidden="true"></span>
+      </summary>
+      <div class="reading-menu">
+        <a>Edit reading</a>
+        <button type="button" class="export-reading">Export reading</button>
+        <hr>
+        <button type="button" class="delete-reading">Delete reading</button>
+      </div>
+    </details>
+  </template>
+  <dialog id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-description">
+    <h2 id="delete-heading">Delete this reading?</h2>
+    <p id="delete-description"><strong></strong><br>This action cannot be undone.</p>
+    <p role="alert"></p>
+    <button type="button" autofocus>Cancel</button>
+    <button type="button" id="confirm-delete">Delete</button>
+  </dialog>
 </body>
 </html>

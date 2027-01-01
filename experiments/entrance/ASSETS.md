@@ -95,3 +95,13 @@ The owner traced all five JPGs to Pinterest. The project owner requested publica
 | collection-prayer.jpg | Shepherds under a star. Photoshop and image processing markers supply no creator or license. Obtain the original illustration source and permission. |
 | collection-divine-mercy.jpg | Marian apparition in a grotto. Technical EXIF fields only. Need the exact illustration source and rights holder. |
 | room-arch.jpg | Blurred blue and gray background. A Google Inc. 2016 metadata tag gives no reuse permission. Obtain the original texture license or creation record. |
+
+### Botanical Bloom — local review only
+
+`images/collection-botanical-bloom.png` is the original 2172 × 724 RGBA fill from
+[Botanical Bloom](https://www.figma.com/design/M8jfN7FOo8i009orA8CURp/Heavenly-Jerusalem?node-id=154-2).
+Its SHA-1 matches Figma image hash `e957bd96b1d6bf7773d285c35588f3be84a87dfa`.
+Nodes 153:38 and 153:43 use
+the right 53.54512% and top 95.85635% for the open lily. CSS uses only this
+full-bloom crop. Original authorship and redistribution rights
+remain unverified. Keep this PNG ignored until publication and Git inclusion are reviewed.

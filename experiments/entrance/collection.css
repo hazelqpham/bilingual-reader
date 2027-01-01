@@ -104,7 +104,7 @@ h1 {
 
 .collection a { color: inherit; text-decoration: none; }
 .collection a:focus-visible { outline: 3px solid #75491d; outline-offset: 3px; }
-.reading-grid a { display: block; overflow-wrap: anywhere; }
+.reading-link { display: block; overflow-wrap: anywhere; }
 #recent-panel { margin-bottom: 24em; }
 .continue span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .continue img { flex-shrink: 0; }
@@ -277,30 +277,22 @@ h2::after {
 .artwork img { display: block; width: 100%; height: 100%; object-fit: cover; }
 li:first-child .artwork img, li:last-child .artwork img { object-position: center top; }
 li:first-child .artwork { filter: drop-shadow(0 4em 2em #0004); }
-.reading-grid li:hover .artwork {
+.reading-link:hover .artwork {
   transform: translateY(-5px);
   box-shadow: 0 5em 9em #422e1f21, 0 17em 27em -3em #422e1f42;
 }
 @media (prefers-reduced-motion: reduce) {
   .artwork { transition: none; }
-  .reading-grid li:hover .artwork { transform: none; }
+  .reading-link:hover .artwork { transform: none; }
 }
-.reading-grid span {
+.reading-title {
   display: grid;
   place-items: center;
   min-height: max(3.6em, 101 * var(--unit));
-  padding: 0 .18em;
+  padding: 18px .18em;
   text-align: center;
   font-size: max(16px, 22 * var(--unit));
   line-height: 1.18;
-}
-.reading-grid li::after {
-  content: "";
-  display: block;
-  width: 66.67%;
-  margin: 0 auto;
-  background: #ab8b61;
-  height: 1px;
 }
 #results { margin: 0; font-size: 1.25rem; }
 #results:not(.empty) {
@@ -340,7 +332,7 @@ li:first-child .artwork { filter: drop-shadow(0 4em 2em #0004); }
   .continue { min-height: 45px; }
   .continue img:first-child { min-width: 26px; }
   .continue img:last-child { min-width: 10px; }
-  .reading-grid span { min-height: 4.2em; }
+  .reading-title { min-height: 4.2em; }
 }
 
 /* Below tablet width, move the portrait after the gallery to protect title space. */
@@ -384,9 +376,9 @@ li:first-child .artwork { filter: drop-shadow(0 4em 2em #0004); }
   .ornament { top: 17px; font-size: .5px; }
   .small { top: 100px; }
   .continue { padding: 0 11px; }
-  .reading-grid span { font-size: 17px; min-height: 4.5em; }
+  .reading-title { font-size: 17px; min-height: 4.5em; }
   .artwork { box-shadow: 0 4px 8px #422e1f30; }
-  .reading-grid li:hover .artwork { box-shadow: 0 7px 13px #422e1f42; }
+  .reading-link:hover .artwork { box-shadow: 0 7px 13px #422e1f42; }
   .continue, .madonna { box-shadow: 0 4px 9px #3d26141f; }
 }
 
@@ -435,3 +427,130 @@ li:first-child .artwork { filter: drop-shadow(0 4em 2em #0004); }
   from { clip-path: circle(0vmax); }
   to { clip-path: circle(72vmax); }
 }
+
+/* The divider sits on the original baseline, with a 44px touch target. */
+.card-options {
+  position: relative;
+  margin-top: -18px;
+  color: #ab8b61;
+  font: 500 19px/1.25 Cormorant, serif;
+}
+.card-options[open] { z-index: 4; }
+.card-options summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.card-options summary::-webkit-details-marker { display: none; }
+.card-options summary::before, .card-options summary::after {
+  content: "";
+  height: 1px;
+  width: 25%;
+  background: currentColor;
+}
+.bloom-star {
+  width: 16.67%;
+  text-align: center;
+  font: 20px/1 sans-serif;
+  z-index: 2;
+}
+.card-options :focus-visible {
+  outline: 2px solid #75491d;
+  outline-offset: 2px;
+}
+
+/* Coordinates relative to Figma's 216px control and the center of its rule.
+   Only the background is cropped. Petals can extend beyond the control. */
+.bloom-flower {
+  position: absolute;
+  pointer-events: none;
+  background: url("images/collection-botanical-bloom.png") no-repeat;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  z-index: 1;
+  width: 86.574%;
+  aspect-ratio: 187 / 112;
+  left: 20.37%;
+  top: 50%;
+  transform: translateY(-43.3%);
+  background-size: 186.76% 104.32%;
+  background-position: right top;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-options summary:hover .bloom-flower {
+    opacity: 1;
+    transition: opacity 380ms ease-in-out;
+  }
+}
+.card-options[open] summary .bloom-flower,
+.card-options summary:focus-visible .bloom-flower {
+  opacity: 1;
+  transition: none;
+}
+.reading-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  width: min(190px, 100vw - 16px);
+  overflow: auto;
+  color: #38271f;
+  border: 1px solid #ab8b61;
+  background: #fcf5e8;
+  padding: 4px 11px;
+  box-shadow: 0 5px 14px #422e1f1c;
+}
+.reading-menu.above { top: auto; bottom: calc(100% + 7px); }
+.reading-menu a, .reading-menu button {
+  display: block;
+  width: 100%;
+  padding: 5px 3px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.reading-menu hr { margin: 2px 0; border: 0; border-top: 1px solid #ab8b6180; }
+.reading-menu .delete-reading { color: #8c3b30; }
+.reading-menu :is(a,button):hover { background: #efdfc9; }
+@media (pointer: coarse) {
+  .reading-menu :is(a,button) { min-height: 44px; }
+}
+@keyframes show-menu { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .card-options[open] .reading-menu { animation: show-menu 160ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloom-flower { transition: none; }
+  .card-options summary:hover .bloom-flower { opacity: 1; }
+}
+#action-error { font-size: 1.2rem; color: #8c3b30; }
+#delete-dialog {
+  width: min(380px, 92vw);
+  background: #fff8ee;
+  border: 1px solid #b39770;
+  box-shadow: 0 4px 14px #422e1f26;
+  color: #432d21;
+  padding: 24px;
+  border-radius: 14px;
+  font: 500 19px/1.4 Cormorant, serif;
+  overflow-wrap: anywhere;
+}
+#delete-dialog::backdrop { background: #24160c70; }
+#delete-dialog h2 { display: block; margin: 0; font: inherit; font-size: 26px; }
+#delete-dialog h2::after, #delete-dialog h2::before { content: none; }
+#delete-dialog button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  padding: 10px;
+}
+#delete-dialog button:hover { background: #efdfc9; }
+#delete-dialog #confirm-delete { background: #85372b; color: white; float: right; }
